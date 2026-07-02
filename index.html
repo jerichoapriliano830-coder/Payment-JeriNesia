@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeri Open · Murid, PT & Team Jasteb</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #0b0d15;
+            color: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* ===== HEADER / BRAND ===== */
+        .brand {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(245, 87, 108, 0.3);
+        }
+
+        .brand .sub {
+            font-size: 1.1rem;
+            color: #a0b3d9;
+            letter-spacing: 4px;
+            margin-top: -0.5rem;
+            border-bottom: 1px solid rgba(79, 172, 254, 0.2);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .brand .sub i {
+            color: #f5576c;
+            margin: 0 6px;
+        }
+
+        /* ===== DANA INFO ===== */
+        .dana-card {
+            background: rgba(20, 25, 40, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(79, 172, 254, 0.25);
+            border-radius: 28px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .dana-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dana-item i {
+            font-size: 1.8rem;
+            color: #4facfe;
+        }
+
+        .dana-item .label {
+            font-weight: 300;
+            color: #b0c7f0;
+            letter-spacing: 1px;
+        }
+
+        .dana-item .value {
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dana-item .value.owner {
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .warning-badge {
+            background: rgba(245, 87, 108, 0.15);
+            border-left: 4px solid #f5576c;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #f7b2c2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .warning-badge i {
+            color: #f5576c;
+            font-size: 1.2rem;
+        }
+
+        /* ===== PAKET GRID ===== */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .package-card {
+            background: #131a28;
+            border-radius: 32px;
+            padding: 1.8rem 1.6rem 2rem;
+            border: 1px solid rgba(79, 172, 254, 0.15);
+            transition: 0.25s ease;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            backdrop-filter: blur(2px);
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px);
+            border-color: #4facfe;
+            box-shadow: 0 20px 40px -10px rgba(79, 172, 254, 0.2);
+        }
+
+        .package-card .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #f5576c;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .package-card .badge.hot {
+            background: #f6b83d;
+            color: #0b0d15;
+        }
+
+        .package-card .badge.vip {
+            background: #9b59b6;
+        }
+
+        .package-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-title i {
+            color: #4facfe;
+            font-size: 1.6rem;
+        }
+
+        .package-sub {
+            font-size: 0.9rem;
+            color: #8ba0cf;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.8rem 0 1rem;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-tag small {
+            font-size: 1rem;
+            font-weight: 400;
+            -webkit-text-fill-color: #8ba0cf;
+            color: #8ba0cf;
+            margin-left: 6px;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin: 0.8rem 0 1.5rem;
+            flex-grow: 1;
+        }
+
+        .benefit-list li {
+            padding: 0.4rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .benefit-list li i {
+            color: #4facfe;
+            width: 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            color: #0b0d15;
+            font-weight: 700;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            text-align: center;
+            margin-top: 6px;
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn-contact i {
+            font-size: 1.1rem;
+        }
+
+        .btn-contact:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.5);
+            background: linear-gradient(135deg, #3b9eff, #00d4ff);
+        }
+
+        .btn-contact.wa {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-contact.wa:hover {
+            background: linear-gradient(135deg, #20b85f, #0f7a6a);
+        }
+
+        .btn-contact.tele {
+            background: linear-gradient(135deg, #1DA1F2, #0d8bd9);
+            box-shadow: 0 4px 12px rgba(29, 161, 242, 0.25);
+        }
+
+        .btn-contact.tele:hover {
+            background: linear-gradient(135deg, #1a91da, #0c7ac2);
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.6rem;
+        }
+
+        .contact-row .btn-contact {
+            flex: 1 1 auto;
+            min-width: 130px;
+        }
+
+        /* ===== NOTE / PENTING ===== */
+        .global-note {
+            margin: 2.8rem 0 1rem;
+            background: rgba(245, 87, 108, 0.05);
+            border-radius: 40px;
+            padding: 1.5rem 2rem;
+            border: 1px dashed rgba(245, 87, 108, 0.25);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .global-note .note-icon {
+            font-size: 1.8rem;
+            color: #f5576c;
+        }
+
+        .global-note .note-text {
+            flex: 1;
+            font-weight: 300;
+            color: #bfd0f0;
+        }
+
+        .global-note .note-text strong {
+            color: #f7a6b8;
+            font-weight: 600;
+        }
+
+        .global-note .note-text i {
+            color: #f6b83d;
+        }
+
+        .footer-credit {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #3f4a6b;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-credit i {
+            color: #f5576c;
+        }
+
+        @media (max-width: 700px) {
+            .brand h1 {
+                font-size: 2.2rem;
+            }
+            .dana-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                padding: 1.2rem;
+            }
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+            .global-note {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- BRAND -->
+    <div class="brand">
+        <h1>⚡ Jeri Open</h1>
+        <div class="sub">
+            <i class="fas fa-bolt"></i> MURID · PT · TEAM JASTEB <i class="fas fa-bolt"></i>
+        </div>
+    </div>
+
+    <!-- DANA + ADMIN WARNING -->
+    <div class="dana-card">
+        <div class="dana-item">
+            <i class="fas fa-wallet"></i>
+            <span class="label">DANA</span>
+            <span class="value">082256210751</span>
+            <span class="label" style="margin-left: 4px;">a.n</span>
+            <span class="value owner">JO****** OT**** LI*******</span>
+        </div>
+        <div class="warning-badge">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span><strong>WAJIB</strong> chat admin +6282256210751 & kirim bukti <br class="mobile-break"> jika transfer, jika tidak dianggap <span style="color:#f5576c;">hangus</span>.</span>
+        </div>
+    </div>
+
+    <!-- GRID PAKET -->
+    <div class="package-grid">
+
+        <!-- MURID JASTEB -->
+        <div class="package-card">
+            <span class="badge">POPULER</span>
+            <div class="package-title">
+                <i class="fas fa-user-graduate"></i> MURID
+            </div>
+            <div class="package-sub">JASTEB · OPEN</div>
+            <div class="price-tag">5K <small>permanen</small></div>
+            <ul class="benefit-list">
+                <li><i class="fas fa-check-circle"></i> 4 Panel Bersama</li>
+                <li><i class="fas fa-check-circle"></i> Panel Unlimited Mail</li>
+                <li><i class="fas fa-check-circle"></i> Ress Deres + Murni</li>
+                <li><i class="fas fa-check-circle"></i> Ress bisa isi VDA</li>
+                <li><i class="fas fa-check-circle"></i> Buka JASTEB, SGMAIL, ECER</li>
+                <li><i class="fas fa-check-circle"></i> Dapet akun jika rajin cek</li>
+                <li><i class="fas fa-check-circle"></i> Balmod jika usaha</li>
+                <li><i class="fas fa-check-circle"></i> DLL</li>
+            </ul>
+            <div class="contact-row">
+                <a href="https://wa.me/6282256210751" target="_blank" class="btn-contact wa"><i class="fab fa-whatsapp"></i> WA</a>
+                <a href="https://t.me/JeriStore" target="_blank" class="btn-contact tele"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            </div>
+        </div>
+
+        <!-- PT JASTEB VIP -->
+        <div class="package-card">
+            <span class="badge vip">VIP</span>
+            <div class="package-title">
+                <i class="fas fa-crown"></i> PT JASTEB
+            </div>
+            <div class="package-sub">VIP · OPEN 3 SLOT</div>
+            <div class="price-tag">5K <small>promo (7K nanti)</small></div>
+            <ul class="benefit-list">
+                <li><i class="fas fa-check-circle"></i> 1 Panel Pribadi</li>
+                <li><i class="fas fa-check-circle"></i> Buka JASTEB, ECER, TAKE SGMAIL</li>
+                <li><i class="fas fa-check-circle"></i> Cek sepuasnya</li>
+                <li><i class="fas fa-check-circle"></i> Ress Murni + Deres</li>
+                <li><i class="fas fa-check-circle"></i> Ga perlu nebar, tinggal pake</li>
+                <li><i class="fas fa-check-circle"></i> 6 Panel Bersama</li>
+                <li><i class="fas fa-check-circle"></i> NO PT-PT</li>
+                <li><i class="fas fa-check-circle"></i> Dapet akun + Balmod</li>
+                <li><i class="fas fa-check-circle"></i> DLL</li>
+            </ul>
+            <div style="color:#f6b83d; font-size:0.85rem; margin-bottom:6px;"><i class="fas fa-clock"></i> harga akan balik 7K — buruan!</div>
+            <div class="contact-row">
+                <a href="https://wa.me/6282256210751" target="_blank" class="btn-contact wa"><i class="fab fa-whatsapp"></i> WA</a>
+                <a href="https://t.me/JeriStore" target="_blank" class="btn-contact tele"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            </div>
+        </div>
+
+        <!-- TEAM JASTEB BY JERI -->
+        <div class="package-card">
+            <span class="badge hot">🔥 PROMO</span>
+            <div class="package-title">
+                <i class="fas fa-users"></i> TEAM JASTEB
+            </div>
+            <div class="package-sub">by Jeri · akses penuh</div>
+            <div class="price-tag">10K <small>promo (15K nanti)</small></div>
+            <ul class="benefit-list">
+                <li><i class="fas fa-check-circle"></i> Akses CREATE PANEL</li>
+                <li><i class="fas fa-check-circle"></i> Buat panel JASTEB sendiri</li>
+                <li><i class="fas fa-check-circle"></i> Buka PT JASTEB + MURID</li>
+                <li><i class="fas fa-check-circle"></i> Buka jualan panel</li>
+                <li><i class="fas fa-check-circle"></i> FULL PENGAJARAN</li>
+                <li><i class="fas fa-check-circle"></i> Nama result bisa di ganti</li>
+                <li><i class="fas fa-check-circle"></i> Ress Murni + isi VDA</li>
+                <li><i class="fas fa-check-circle"></i> Jamin Balmod puluhan-ratusan</li>
+                <li><i class="fas fa-check-circle"></i> DLL</li>
+            </ul>
+            <div style="color:#f6b83d; font-size:0.85rem; margin-bottom:6px;"><i class="fas fa-rocket"></i> modal 10K balmod puluhan sampai ratusan</div>
+            <div class="contact-row">
+                <a href="https://wa.me/6282256210751" target="_blank" class="btn-contact wa"><i class="fab fa-whatsapp"></i> WA</a>
+                <a href="https://t.me/JeriStore" target="_blank" class="btn-contact tele"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL NOTE + KONTAK -->
+    <div class="global-note">
+        <div class="note-icon"><i class="fas fa-circle-exclamation"></i></div>
+        <div class="note-text">
+            <strong><i class="fas fa-phone"></i> +6282256210751</strong> · 
+            <span>RAGU? MC FEE LU · TESTI? CEK SL</span> <br>
+            <span style="font-size:0.9rem; opacity:0.8;">
+                <i class="fas fa-check-circle" style="color:#4facfe;"></i> 
+                Setelah transfer WAJIB chat admin & kirim bukti, jika tidak dianggap hangus.
+            </span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="https://wa.me/6282256210751" target="_blank" class="btn-contact wa" style="padding:0.4rem 1.2rem;">WA</a>
+            <a href="https://t.me/JeriStore" target="_blank" class="btn-contact tele" style="padding:0.4rem 1.2rem;">Tele</a>
+        </div>
+    </div>
+
+    <div class="footer-credit">
+        <i class="fas fa-bolt"></i> Jeri Open · Murid, PT & Team Jasteb <i class="fas fa-bolt"></i> 
+        <span style="display:inline-block; margin:0 10px;">•</span> 
+        &copy; 2026 
+    </div>
+
+</div>
+</body>
+</html>
